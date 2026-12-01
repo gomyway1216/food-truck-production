@@ -6,9 +6,11 @@ import styles from './location-item.module.scss';
 import Link from '@mui/material/Link';
 import useWindowSize from '../../Hook/useWindowSize';
 import BREAKPOINTS from '../../Styling/breakpoints';
+import { toSafeHttpUrl } from '../../Util/urlUtil';
 
 const LocationItem = (props) => {
   const { title, start, end, location, mapUrl } = props.schedule;
+  const safeMapUrl = toSafeHttpUrl(mapUrl);
   const date = new Date(start);
   const dayOfWeek = dateUtil.getDayOfWeek(date);
   const formattedDate = dateUtil.getFormattedDate(date);
@@ -34,7 +36,7 @@ const LocationItem = (props) => {
               <Link
                 underline="none" 
                 color="inherit"
-                href={mapUrl}>{location.toUpperCase()}</Link>
+                href={safeMapUrl}>{location.toUpperCase()}</Link>
             </div>
           </div>
         </div>
@@ -52,7 +54,7 @@ const LocationItem = (props) => {
             <Link
               underline="none" 
               color="inherit"
-              href={mapUrl}>{location.toUpperCase()}</Link>
+              href={safeMapUrl}>{location.toUpperCase()}</Link>
           </div>
         </div>
       }
